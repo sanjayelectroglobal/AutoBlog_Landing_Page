@@ -1,5 +1,16 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { recordLeadSubmission } from '../../../lib/admin-store';
+import { clientIp, rateLimit } from '../../../lib/rate-limit';
+
+function escapeHtml(val: string): string {
+  return val
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 /**
  * =====================================================================================
@@ -125,9 +136,22 @@ async function sendSmtp(message: {
 }
 
 export async function POST(req: Request) {
+  const ip = clientIp(req);
+  const limit = rateLimit(`contact:${ip}`, 5, 10 * 60 * 1000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please wait a few minutes and try again.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = await req.json();
-    const { name, email, mobile, website, message } = body;
+    const name = String(body?.name || '').trim().slice(0, 120);
+    const email = String(body?.email || '').trim().slice(0, 200);
+    const mobile = String(body?.mobile || '').trim().slice(0, 40);
+    const website = String(body?.website || '').trim().slice(0, 300);
+    const message = String(body?.message || '').trim().slice(0, 2000);
 
     // Validation
     if (!name || !email || !mobile) {
@@ -136,6 +160,12 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeMobile = escapeHtml(mobile);
+    const safeWebsite = escapeHtml(website || 'Not provided');
+    const safeMessage = escapeHtml(message);
 
     const submissionTime = new Date().toLocaleString('en-IN', {
       timeZone: 'Asia/Kolkata',
@@ -255,8 +285,8 @@ export async function POST(req: Request) {
                     </h1>
 
                     <p style="font-size: 15px; line-height: 1.6; color: #475569; margin: 0 0 20px 0;">
-                      Hi <strong>${name}</strong>,<br/>
-                      We received your inquiry regarding <strong>${website || 'your website/store'}</strong>. Our team is excited to help you scale your organic traffic autonomously.
+                      Hi <strong>${safeName}</strong>,<br/>
+                      We received your inquiry regarding <strong>${website ? safeWebsite : 'your website/store'}</strong>. Our team is excited to help you scale your organic traffic autonomously.
                     </p>
 
                     <!-- CALENDAR BOOKING CARD -->
@@ -327,11 +357,11 @@ export async function POST(req: Request) {
                     <!-- SUBMISSION SUMMARY RECAP -->
                     <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; margin-top: 22px; font-size: 12.5px; color: #64748b;">
                       <strong style="color: #334155;">Your Submitted Details:</strong><br/>
-                      • <strong>Name:</strong> ${name}<br/>
-                      • <strong>Email:</strong> ${email}<br/>
-                      • <strong>Mobile:</strong> ${mobile}<br/>
-                      • <strong>Website:</strong> ${website || 'N/A'}<br/>
-                      • <strong>Message:</strong> ${message || 'N/A'}<br/>
+                      • <strong>Name:</strong> ${safeName}<br/>
+                      • <strong>Email:</strong> ${safeEmail}<br/>
+                      • <strong>Mobile:</strong> ${safeMobile}<br/>
+                      • <strong>Website:</strong> ${website ? safeWebsite : 'N/A'}<br/>
+                      • <strong>Message:</strong> ${message ? safeMessage : 'N/A'}<br/>
                       • <strong>Logged At:</strong> ${submissionTime} IST
                     </div>
 
@@ -415,6 +445,18 @@ export async function POST(req: Request) {
     } catch (sendErr: any) {
       console.error('Email Dispatch Error:', sendErr);
     }
+
+    recordLeadSubmission({
+      name: String(name),
+      email: String(email),
+      mobile: String(mobile),
+      website: String(website || ''),
+      message: String(message || ''),
+      timestamp: submissionTime,
+      sheetSaved,
+      emailSent,
+      dispatchMethod,
+    });
 
     return NextResponse.json({
       success: true,

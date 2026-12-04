@@ -268,6 +268,8 @@ export default function ReviewCards() {
                   <img
                     src={review.photoSrc}
                     alt={`${review.clientName} - ${review.companyName}`}
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       width: '46px',
                       height: '46px',

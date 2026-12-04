@@ -1,0 +1,86 @@
+{
+  "baseUrl": "https://auto-blog.electroglobal.in",
+  "datePublished": "2025-12-15",
+  "organization": {
+    "legalName": "Mommantum",
+    "name": "AutoBlog",
+    "alternateName": "AutoBlog by Mommantum",
+    "description": "Autonomous AI blog automation and programmatic SEO engine for e-commerce stores, D2C brands, and digital publishers.",
+    "slogan": "Compounding Organic Google Rankings on Autopilot",
+    "knowsAbout": [
+      "AI Blog Automation",
+      "Programmatic SEO",
+      "Automated Content Creation",
+      "Topical Authority Clusters",
+      "WordPress Auto Publishing",
+      "Shopify SEO Automation"
+    ],
+    "url": "https://auto-blog.electroglobal.in/",
+    "parentOrganization": {
+      "name": "Mommantum",
+      "url": "https://www.mommantum.com/"
+    },
+    "logo": {
+      "url": "https://auto-blog.electroglobal.in/images/autoblog-official-logo.jpg",
+      "width": 500,
+      "height": 500
+    },
+    "foundingDate": "2025-12-15",
+    "founder": {
+      "name": "Kuldeep Ahir",
+      "image": "https://www.mommantum.com/team/kuldeep.webp",
+      "jobTitle": "Founder & Creative Director"
+    },
+    "numberOfEmployees": {
+      "value": 15
+    },
+    "taxID": "08CTJPA2104B1ZI",
+    "email": "sales@notify.mommantum.com",
+    "telephone": "+919588973492",
+    "contactPoints": [
+      {
+        "telephone": "+919588973492",
+        "contactType": "sales",
+        "email": "sales@notify.mommantum.com",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      {
+        "telephone": "+917742276031",
+        "contactType": "customer support",
+        "email": "kuldeep@mommantum.com",
+        "availableLanguage": ["English", "Hindi"]
+      }
+    ],
+    "address": {
+      "streetAddress": "B-147, Anand Vihar, Jagatpura",
+      "addressLocality": "Jaipur",
+      "addressRegion": "Rajasthan",
+      "postalCode": "302017",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.mommantum.com/",
+      "https://www.mommantum.com/blog-ai"
+    ]
+  },
+  "offers": [
+    {
+      "name": "Starter Plan (5 Blogs / Month)",
+      "price": "19",
+      "priceCurrency": "USD",
+      "path": "/pricing"
+    },
+    {
+      "name": "Growth Plan (30 Blogs / Month)",
+      "price": "99",
+      "priceCurrency": "USD",
+      "path": "/pricing"
+    },
+    {
+      "name": "Scale Plan (60 Blogs / Month)",
+      "price": "149",
+      "priceCurrency": "USD",
+      "path": "/pricing"
+    }
+  ]
+}

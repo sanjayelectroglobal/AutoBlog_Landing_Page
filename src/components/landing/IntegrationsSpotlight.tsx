@@ -312,6 +312,8 @@ export default function IntegrationsSpotlight({ onOpenLightbox }: IntegrationsSp
             <img
               src="/images/autoblog-integrations-dashboard.png"
               alt="AutoBlog Integrations Dashboard"
+              loading="lazy"
+              decoding="async"
               style={{ width: '100%', height: 'auto', display: 'block' }}
             />
           </div>
@@ -374,6 +376,8 @@ export default function IntegrationsSpotlight({ onOpenLightbox }: IntegrationsSp
                     <img
                       src={`/images/integrations-icons/${platform.id}.png`}
                       alt={`${platform.name} Logo`}
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         width: '100%',
                         height: '100%',

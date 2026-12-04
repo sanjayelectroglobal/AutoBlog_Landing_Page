@@ -327,6 +327,8 @@ export default function FeatureSpotlights({ onOpenLightbox }: FeatureSpotlightsP
                 <img
                   src="/images/sc-keyword-research.png"
                   alt="AutoBlog Finding Trending & High-Potential Keywords"
+                  loading="lazy"
+                  decoding="async"
                   className="zoom-target-img"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />

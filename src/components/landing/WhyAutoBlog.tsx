@@ -253,6 +253,8 @@ export default function WhyAutoBlog({ onOpenLightbox }: WhyAutoBlogProps) {
                 <img
                   src={card.src}
                   alt={card.alt}
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   style={{
                     width: '100%',

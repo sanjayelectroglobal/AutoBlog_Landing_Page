@@ -117,6 +117,8 @@ export default function BrandMarquee() {
               <img
                 src={brand.src}
                 alt={brand.name}
+                loading="lazy"
+                decoding="async"
                 style={{
                   height: `${brand.height}px`,
                   maxWidth: `${brand.maxWidth}px`,

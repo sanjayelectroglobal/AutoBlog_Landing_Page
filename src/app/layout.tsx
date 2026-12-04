@@ -1,40 +1,26 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import RouteSchema from '../components/seo/RouteSchema';
+import { getDynamicPageMetadata } from '../lib/schema/server';
+import { readSeoOverrides, readSiteSettings } from '../lib/admin-store';
 
-/**
- * =====================================================================================
- * AUTOBLOG ROOT METADATA SPECIFICATION
- * =====================================================================================
- * Defines the default SEO title, meta descriptions, and open-graph properties
- * for search engines and social media platform indexing.
- */
-export const metadata: Metadata = {
-  title: 'AutoBlog - Autonomous AI Blog Automation & Programmatic SEO Engine',
-  description:
-    'Turn search intent and product catalogs into compounding organic Google rankings on autopilot. AutoBlog discovers keywords, drafts structured SEO articles, and publishes directly to WordPress, Shopify, and Webflow.',
-  keywords: [
-    'AI blogging',
-    'programmatic SEO',
-    'automated content creation',
-    'autonomous blog engine',
-    'Shopify SEO automation',
-    'WordPress auto publisher',
-    'topical authority clusters',
-  ],
-  authors: [{ name: 'AutoBlog Engineering' }],
-  icons: {
-    icon: [
-      { url: '/favicon.png?v=2', type: 'image/png' },
-      { url: '/favicon.ico?v=2' },
-    ],
-    shortcut: '/favicon.png?v=2',
-    apple: '/favicon.png?v=2',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const homeMeta = getDynamicPageMetadata('homepage');
+  return {
+    ...homeMeta,
+    authors: [{ name: 'AutoBlog Engineering' }],
+    icons: {
+      icon: [
+        { url: '/favicon.png?v=2', type: 'image/png' },
+        { url: '/favicon.ico?v=2' },
+      ],
+      shortcut: '/favicon.png?v=2',
+      apple: '/favicon.png?v=2',
+    },
+  };
+}
 
 /**
  * =====================================================================================
@@ -63,6 +49,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const overrides = readSeoOverrides();
+  const siteContext = readSiteSettings();
+
   return (
     <html lang="en">
       <head>
@@ -78,7 +67,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <RouteSchema overrides={overrides} siteContext={siteContext} />
+        {children}
+      </body>
     </html>
   );
 }

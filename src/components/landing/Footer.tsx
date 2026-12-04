@@ -45,6 +45,8 @@ export default function Footer() {
               <img
                 src="/images/autoblog-official-logo.jpg"
                 alt="AutoBlog Logo"
+                loading="lazy"
+                decoding="async"
                 style={{ height: '44px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }}
               />
             </Link>
