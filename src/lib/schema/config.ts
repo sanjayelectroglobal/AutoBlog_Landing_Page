@@ -1,6 +1,6 @@
 export const SCHEMA_CONTEXT = 'https://schema.org';
 export const DEFAULT_BASE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://auto-blog.electroglobal.in'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://autoblog.mommantum.com'
 ).replace(/\/+$/, '');
 export const MOMMANTUM_BASE_URL = 'https://www.mommantum.com';
 export const DEFAULT_IN_LANGUAGE = 'en-IN';

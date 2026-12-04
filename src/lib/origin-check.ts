@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 
-const PRODUCTION_HOSTS = ['auto-blog.electroglobal.in'];
+const PRODUCTION_HOSTS = ['autoblog.mommantum.com', 'auto-blog.electroglobal.in'];
 const DEV_HOSTS = ['localhost:3000', 'localhost:3001', '127.0.0.1:3000'];
 
 function hostOf(value: string | undefined | null): string | null {
