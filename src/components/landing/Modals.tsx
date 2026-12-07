@@ -524,11 +524,15 @@ export function ClientLoginModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const [mode, setMode] = useState<'register' | 'signin'>('register');
+  const [mode, setMode] = useState<'register' | 'signin' | 'forgot'>('register');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [mobile, setMobile] = useState('');
   const [website, setWebsite] = useState('');
   const [cms, setCms] = useState('WordPress');
@@ -541,6 +545,68 @@ export function ClientLoginModal({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setSuccessMsg(null);
+
+    if (mode === 'register' && password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
+    if (mode === 'forgot') {
+      if (!otpSent) {
+        setSubmitting(true);
+        try {
+          const res = await fetch('/api/client/forgot-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            setError(data.error || 'Unable to send OTP.');
+          } else {
+            setOtpSent(true);
+            setSuccessMsg(data.message || 'OTP sent to your email.');
+          }
+        } catch {
+          setError('Network error while sending OTP.');
+        } finally {
+          setSubmitting(false);
+        }
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        setError('Passwords do not match.');
+        return;
+      }
+
+      setSubmitting(true);
+      try {
+        const res = await fetch('/api/client/reset-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, otp, newPassword: password }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          setError(data.error || 'Unable to reset password.');
+        } else {
+          setMode('signin');
+          setOtpSent(false);
+          setOtp('');
+          setPassword('');
+          setConfirmPassword('');
+          setSuccessMsg('Password updated! Please Sign In.');
+        }
+      } catch {
+        setError('Network error while resetting password.');
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     setSubmitting(true);
     try {
       const payload =
@@ -749,10 +815,22 @@ export function ClientLoginModal({
             )}
           </div>
 
+          {(mode !== 'forgot' || otpSent) && (
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
-              Password *
-            </label>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155' }}>
+                {mode === 'forgot' ? 'New Password *' : 'Password *'}
+              </label>
+              {mode === 'signin' && (
+                <button
+                  type="button"
+                  onClick={() => { setMode('forgot'); setError(null); setSuccessMsg(null); setOtpSent(false); }}
+                  style={{ border: 'none', background: 'transparent', color: '#2b44e7', fontSize: '12px', fontWeight: 600, cursor: 'pointer', padding: 0 }}
+                >
+                  Forgot Password?
+                </button>
+              )}
+            </div>
             <div style={{ position: 'relative' }}>
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -760,7 +838,7 @@ export function ClientLoginModal({
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === 'register' ? 'Create password (min 6 chars)' : 'Enter your password'}
+                placeholder={mode === 'register' || mode === 'forgot' ? 'Create password (min 6 chars)' : 'Enter your password'}
                 style={{
                   width: '100%',
                   padding: '10px 58px 10px 12px',
@@ -790,6 +868,54 @@ export function ClientLoginModal({
               </button>
             </div>
           </div>
+          )}
+
+          {(mode === 'register' || (mode === 'forgot' && otpSent)) && (
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
+              Confirm Password *
+            </label>
+            <input
+              type={showPassword ? 'text' : 'password'}
+              required
+              minLength={6}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Re-enter password"
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                border: '1px solid #cbd5e1',
+                fontSize: '14px',
+                outline: 'none',
+              }}
+            />
+          </div>
+          )}
+
+          {mode === 'forgot' && otpSent && (
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
+              6-Digit Email OTP *
+            </label>
+            <input
+              type="text"
+              required
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              placeholder="Enter 6-digit OTP"
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                border: '1px solid #cbd5e1',
+                fontSize: '14px',
+                outline: 'none',
+              }}
+            />
+          </div>
+          )}
 
           {mode === 'register' && (
           <>
@@ -860,6 +986,21 @@ export function ClientLoginModal({
             </div>
           </div>
           </>
+          )}
+
+          {successMsg && (
+            <div
+              style={{
+                fontSize: '13px',
+                color: '#15803d',
+                backgroundColor: '#f0fdf4',
+                border: '1px solid #bbf7d0',
+                borderRadius: '8px',
+                padding: '8px 12px',
+              }}
+            >
+              {successMsg}
+            </div>
           )}
 
           {error && (

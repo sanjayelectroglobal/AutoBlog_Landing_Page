@@ -86,3 +86,12 @@ export function markClientPaid(email: string, plan: string): void {
     writeClients(clients);
   }
 }
+
+export function updateClientPassword(email: string, newPassword: string): boolean {
+  const clients = readClients();
+  const client = clients.find((c) => c.email.toLowerCase() === email.toLowerCase());
+  if (!client) return false;
+  client.passwordHash = hashPassword(newPassword);
+  writeClients(clients);
+  return true;
+}
