@@ -1,0 +1,97 @@
+{
+  "workspace": {
+    "name": "AutoBlog Studio",
+    "url": "https://yourstore.com",
+    "cadence": "3 blogs / week"
+  },
+  "blogs": [
+    {
+      "id": "b1",
+      "title": "How Programmatic SEO Drives 3x Organic Traffic for D2C Stores",
+      "category": "SEO Growth",
+      "source": "Weekly SEO Blog",
+      "status": "Scheduled",
+      "date": "12/04/2026",
+      "views": "8.4k",
+      "seoScore": 94,
+      "thumb": "/images/autoblog-dashboard-analytics.png"
+    },
+    {
+      "id": "b2",
+      "title": "WordPress vs Shopify Blogging: Complete Automation Guide",
+      "category": "CMS Guide",
+      "source": "Product Update Roundup",
+      "status": "Published",
+      "date": "16/07/2026",
+      "views": "15.6k",
+      "seoScore": 96,
+      "thumb": "/images/autoblog-integrations-dashboard.png"
+    },
+    {
+      "id": "b3",
+      "title": "Topical Authority Clusters: Rank Faster Without Backlinks",
+      "category": "Strategy",
+      "source": "Educational Blog",
+      "status": "Draft",
+      "date": "18/07/2026",
+      "views": "12.1k",
+      "seoScore": 89,
+      "thumb": "/images/sc-keyword-research.png"
+    },
+    {
+      "id": "b4",
+      "title": "10 High-Intent Long-Tail Keywords Your Competitors Missed",
+      "category": "Keywords",
+      "source": "Weekly SEO Blog",
+      "status": "Scheduled",
+      "date": "21/07/2026",
+      "views": "6.2k",
+      "seoScore": 91,
+      "thumb": "/images/sc-dashboard.png"
+    },
+    {
+      "id": "b5",
+      "title": "Automating Internal Links & Schema Markup on Autopilot",
+      "category": "Technical SEO",
+      "source": "Educational Blog",
+      "status": "Published",
+      "date": "25/07/2026",
+      "views": "9.7k",
+      "seoScore": 95,
+      "thumb": "/images/autoblog-realtime-1.png"
+    }
+  ],
+  "keywords": [
+    { "rank": 1, "keyword": "ai blog automation for shopify", "volume": "12,000", "opportunity": "High" },
+    { "rank": 2, "keyword": "programmatic seo tools for d2c", "volume": "8,900", "opportunity": "High" },
+    { "rank": 3, "keyword": "automated wordpress blog publisher", "volume": "15,000", "opportunity": "Medium" },
+    { "rank": 4, "keyword": "topical authority cluster generator", "volume": "9,200", "opportunity": "High" },
+    { "rank": 5, "keyword": "webflow cms seo automation", "volume": "6,800", "opportunity": "Medium" }
+  ],
+  "ideas": [
+    { "id": "i1", "title": "10 Best Ways to Automate Shopify Product Blogs in 2026", "volume": "14,200", "difficulty": "Low", "category": "SEO Growth" },
+    { "id": "i2", "title": "Programmatic SEO Checklist for Fast-Growing D2C Brands", "volume": "9,800", "difficulty": "Low", "category": "Strategy" },
+    { "id": "i3", "title": "How Internal Linking Clusters Boost Google Rankings by 3x", "volume": "11,500", "difficulty": "Medium", "category": "Technical SEO" },
+    { "id": "i4", "title": "WordPress vs Webflow: Which CMS Scales Organic Traffic Faster?", "volume": "16,400", "difficulty": "Medium", "category": "CMS Guide" }
+  ],
+  "templates": [
+    { "id": "t1", "name": "How-To SEO Guide", "desc": "Step-by-step tutorial with structured H2/H3s and FAQ schema.", "words": "1,800+ words", "category": "SEO Growth" },
+    { "id": "t2", "name": "Product Comparison", "desc": "High-converting vs. breakdown with comparison table and CTA.", "words": "2,200+ words", "category": "CMS Guide" },
+    { "id": "t3", "name": "Top 10 Listicle", "desc": "Curated listicle targeting commercial-intent long-tail keywords.", "words": "1,600+ words", "category": "Keywords" },
+    { "id": "t4", "name": "Customer Case Study", "desc": "Data-backed growth story with metrics and quotes.", "words": "1,400+ words", "category": "Strategy" }
+  ],
+  "integrations": [
+    { "id": "wordpress", "name": "WordPress", "category": "Website & CMS", "description": "Connect your WordPress site to automatically create and publish blogs.", "icon": "/images/integrations-icons/wordpress.png", "connected": true },
+    { "id": "shopify", "name": "Shopify", "category": "E-commerce", "description": "Publish product blogs and SEO content to your Shopify store.", "icon": "/images/integrations-icons/shopify.png", "connected": false },
+    { "id": "prestashop", "name": "PrestaShop", "category": "E-commerce", "description": "Automatically publish blogs to your PrestaShop store.", "icon": "/images/integrations-icons/prestashop.png", "connected": false },
+    { "id": "woocommerce", "name": "WooCommerce", "category": "E-commerce", "description": "Integrate with WooCommerce for seamless blog publishing.", "icon": "/images/integrations-icons/woocommerce.png", "connected": false },
+    { "id": "webflow", "name": "Webflow", "category": "No-Code", "description": "Publish SEO blogs directly to your Webflow site.", "icon": "/images/integrations-icons/webflow.png", "connected": false },
+    { "id": "wix", "name": "Wix", "category": "No-Code", "description": "Automatically create and publish blogs to your Wix website.", "icon": "/images/integrations-icons/wix.png", "connected": false },
+    { "id": "custom-api", "name": "Custom API", "category": "API & Others", "description": "Use our API to integrate with any platform or custom website.", "icon": "/images/integrations-icons/custom-api.png", "connected": false },
+    { "id": "blogger", "name": "Blogger", "category": "Website & CMS", "description": "Publish blogs to your Blogger site.", "icon": "/images/integrations-icons/blogger.png", "connected": false },
+    { "id": "flutter", "name": "Flutter", "category": "Mobile & App", "description": "Integrate with your Flutter app to manage blog content.", "icon": "/images/integrations-icons/flutter.png", "connected": false },
+    { "id": "react", "name": "React", "category": "Mobile & App", "description": "Use our SDK to integrate blog features into your React app.", "icon": "/images/integrations-icons/react.png", "connected": false },
+    { "id": "nextjs", "name": "Next.js", "category": "API & Others", "description": "Easily integrate blog publishing in your Next.js application.", "icon": "/images/integrations-icons/nextjs.png", "connected": false },
+    { "id": "ghost", "name": "Ghost", "category": "Website & CMS", "description": "Publish blogs to your Ghost CMS.", "icon": "/images/integrations-icons/ghost.png", "connected": false }
+  ]
+}

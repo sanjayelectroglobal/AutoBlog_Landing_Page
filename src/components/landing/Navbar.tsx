@@ -18,6 +18,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import { ClientLoginModal } from './Modals';
 
 interface NavbarProps {
   onOpenTrial?: () => void;
@@ -25,6 +26,7 @@ interface NavbarProps {
 
 export default function Navbar({ onOpenTrial }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
 
   return (
     <header
@@ -129,15 +131,17 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
                 Pricing
               </a>
 
-              {/* Styled Pill Button matching "Let's Talk →" in reference design */}
-              <a
-                href="/contact-us"
+              {/* Styled Pill Button */}
+              <button
+                type="button"
+                onClick={() => setLoginOpen(true)}
                 className="nav-pill-cta"
-                title="Get in touch with AutoBlog"
+                title="Login to AutoBlog Dashboard"
+                style={{ border: 'none', cursor: 'pointer' }}
               >
-                <span>Contact Us</span>
+                <span>Login</span>
                 <ArrowRight size={15} />
-              </a>
+              </button>
             </nav>
 
             {/* Mobile Hamburger Menu Toggle Button */}
@@ -245,9 +249,12 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
             Pricing
           </a>
 
-          <a
-            href="/contact-us"
-            onClick={() => setMobileMenuOpen(false)}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setLoginOpen(true);
+            }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -259,16 +266,18 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
               borderRadius: '9999px',
               fontSize: '15px',
               fontWeight: 700,
-              textDecoration: 'none',
+              border: 'none',
+              cursor: 'pointer',
               marginTop: '10px',
               boxShadow: '0 6px 18px rgba(14, 37, 71, 0.2)',
             }}
           >
-            <span>Contact Us</span>
+            <span>Login</span>
             <ArrowRight size={16} />
-          </a>
+          </button>
         </div>
       )}
+      <ClientLoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
 
       {/* Embedded Component Styles */}
       <style jsx>{`

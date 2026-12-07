@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lead_1796455910405_mn2g9",
+    "name": "Testing",
+    "email": "test@gmail.com",
+    "mobile": "7877040922",
+    "website": "",
+    "message": "Client Login | CMS: WordPress | Plan: Starter",
+    "source": "client-login",
+    "status": "new",
+    "notes": "",
+    "timestamp": "2026-12-05T07:31:47.460Z",
+    "created_at": "2026-12-05T07:31:50.405Z",
+    "sheetSaved": true,
+    "emailSent": false,
+    "dispatchMethod": "google-sheet-webhook"
+  },
+  {
+    "id": "lead_1796454224273_ebg6y",
+    "name": "Delight Farms",
+    "email": "test@delightfarms.com",
+    "mobile": "+919876543210",
+    "website": "https://delightfarms.com",
+    "message": "Client Login | CMS: WordPress | Plan: Growth",
+    "source": "client-login",
+    "status": "new",
+    "notes": "",
+    "timestamp": "2026-12-05T07:03:41.304Z",
+    "created_at": "2026-12-05T07:03:44.273Z",
+    "sheetSaved": true,
+    "emailSent": false,
+    "dispatchMethod": "google-sheet-webhook"
+  },
+  {
+    "id": "lead_1796450617436_xiqrd",
+    "name": "Delight Farms",
+    "email": "test@delightfarms.com",
+    "mobile": "+919876543210",
+    "website": "https://delightfarms.com",
+    "message": "Client Login | CMS: WordPress | Plan: Growth",
+    "source": "client-login",
+    "status": "new",
+    "notes": "",
+    "timestamp": "2026-12-05T06:03:34.753Z",
+    "created_at": "2026-12-05T06:03:37.436Z",
+    "sheetSaved": true,
+    "emailSent": false,
+    "dispatchMethod": "google-sheet-webhook"
+  }
+]

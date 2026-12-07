@@ -9,6 +9,7 @@
  */
 
 import React, { useState } from 'react';
+import { ClientLoginModal } from './Modals';
 import {
   Send,
   User,
@@ -25,6 +26,7 @@ interface CtaSectionProps {
 }
 
 export default function CtaSection({ onOpenTrial }: CtaSectionProps) {
+  const [loginOpen, setLoginOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -144,7 +146,7 @@ export default function CtaSection({ onOpenTrial }: CtaSectionProps) {
                 color: '#ffffff',
               }}
             >
-              Contact Us
+              Client Portal &amp; Onboarding
             </h2>
 
             <p
@@ -153,11 +155,35 @@ export default function CtaSection({ onOpenTrial }: CtaSectionProps) {
                 lineHeight: 1.7,
                 color: 'rgba(255, 255, 255, 0.85)',
                 maxWidth: '560px',
-                margin: '0 auto',
+                margin: '0 auto 24px',
               }}
             >
-              Have questions or need assistance? Fill out the form below and our team will get in touch with you shortly.
+              Login with your details to launch your AutoBlog dashboard, view planned blogs, and activate your plan.
             </p>
+
+            <button
+              type="button"
+              onClick={() => setLoginOpen(true)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '14px 28px',
+                borderRadius: '9999px',
+                border: 'none',
+                backgroundColor: '#ffffff',
+                color: '#1e35c8',
+                fontSize: '15px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                boxShadow: '0 10px 28px rgba(15, 23, 42, 0.25)',
+                marginBottom: '28px',
+              }}
+            >
+              <span>Login</span>
+              <span>→</span>
+            </button>
+            <ClientLoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
           </div>
 
           {/* Contact Form or Success State */}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "notif_1796455910429_d1fn",
+    "type": "lead",
+    "title": "New lead from Testing",
+    "body": "test@gmail.com · 7877040922",
+    "link": "/admin/leads",
+    "read_at": null,
+    "created_at": "2026-12-05T07:31:50.429Z"
+  },
+  {
+    "id": "notif_1796454224278_ykhi",
+    "type": "lead",
+    "title": "New lead from Delight Farms",
+    "body": "test@delightfarms.com · +919876543210",
+    "link": "/admin/leads",
+    "read_at": null,
+    "created_at": "2026-12-05T07:03:44.278Z"
+  },
+  {
+    "id": "notif_1796450617439_6wda",
+    "type": "lead",
+    "title": "New lead from Delight Farms",
+    "body": "test@delightfarms.com · +919876543210",
+    "link": "/admin/leads",
+    "read_at": null,
+    "created_at": "2026-12-05T06:03:37.439Z"
+  }
+]
