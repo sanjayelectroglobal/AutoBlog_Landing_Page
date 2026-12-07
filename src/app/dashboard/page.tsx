@@ -117,10 +117,19 @@ export default function ClientDashboardPage() {
           if (me.client.name) setWsName(me.client.name);
           if (me.client.website) setWsUrl(me.client.website);
           if (me.client.plan) setSelectedPlan(String(me.client.plan).toLowerCase());
+          if (typeof me.client.used === 'number') setQuotaUsed(me.client.used);
+          if (typeof me.client.limit === 'number') setQuotaLimit(me.client.limit);
+          if (me.client.paymentStatus === 'paid') {
+            setPaidPlan(String(me.client.plan || 'growth'));
+            setPayModalOpen(false);
+          }
         }
       })
       .catch(() => null);
   }, []);
+
+  const [quotaUsed, setQuotaUsed] = useState(0);
+  const [quotaLimit, setQuotaLimit] = useState(30);
 
   // Create New Blog modal
   const [newBlogOpen, setNewBlogOpen] = useState(false);
@@ -202,12 +211,26 @@ export default function ClientDashboardPage() {
     showToast(`Added "${title.slice(0, 36)}…" to schedule.`);
   }
 
-  function handleCreateBlog(e: React.FormEvent) {
+  async function handleCreateBlog(e: React.FormEvent) {
     e.preventDefault();
     if (!newBlogTitle.trim()) return;
-    addBlogToSchedule(newBlogTitle.trim(), newBlogCat, 'Manual AI Draft');
-    setNewBlogTitle('');
-    setNewBlogOpen(false);
+    try {
+      const res = await fetch('/api/blogs/create', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data?.error || 'Unable to create blog.');
+        if (res.status === 403) {
+          setNewBlogOpen(false);
+          setPayModalOpen(true);
+        }
+        return;
+      }
+      addBlogToSchedule(newBlogTitle.trim(), newBlogCat, 'Manual AI Draft');
+      setNewBlogTitle('');
+      setNewBlogOpen(false);
+    } catch {
+      showToast('Network error while checking plan quota.');
+    }
   }
 
   function handleGenerateIdeas(e: React.FormEvent) {
@@ -266,6 +289,20 @@ export default function ClientDashboardPage() {
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span
+            style={{
+              fontSize: '12px',
+              fontWeight: 700,
+              color: '#2b44e7',
+              backgroundColor: '#eef2ff',
+              padding: '6px 12px',
+              borderRadius: '999px',
+              border: '1px solid rgba(43, 68, 231, 0.2)',
+            }}
+          >
+            {quotaUsed} / {quotaLimit} Blogs Used
+          </span>
+
           <button
             type="button"
             onClick={() => setPayModalOpen(true)}
@@ -274,6 +311,18 @@ export default function ClientDashboardPage() {
           >
             <CreditCard size={14} />
             <span>{paidPlan ? `Plan: ${paidPlan.toUpperCase()}` : 'Pay Now'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              await fetch('/api/client/logout', { method: 'POST' });
+              window.location.href = '/';
+            }}
+            className="ab-btn-ghost"
+            style={{ padding: '8px 12px', fontSize: '12.5px' }}
+          >
+            Logout
           </button>
 
           <div style={{ position: 'relative' }}>

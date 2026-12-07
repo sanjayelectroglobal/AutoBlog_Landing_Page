@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { findClientByEmail } from '@/lib/client-auth';
+import { getClientUsage, PLAN_CONFIG } from '@/lib/plan-limits';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,9 +55,24 @@ export async function GET() {
   }
 
   const client = await verifyToken(token);
-  if (!client) {
+  if (!client?.email) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }
 
-  return NextResponse.json({ authenticated: true, client });
+  const stored = findClientByEmail(client.email);
+  const rawPlan = String(stored?.plan || client.plan || 'starter').toLowerCase();
+  const plan = (rawPlan in PLAN_CONFIG ? rawPlan : 'starter') as keyof typeof PLAN_CONFIG;
+  const used = getClientUsage(client.email, plan);
+  const limit = PLAN_CONFIG[plan].maxBlogs;
+
+  return NextResponse.json({
+    authenticated: true,
+    client: {
+      ...client,
+      plan,
+      paymentStatus: stored?.paymentStatus || client.paymentStatus || 'unpaid',
+      used,
+      limit,
+    },
+  });
 }

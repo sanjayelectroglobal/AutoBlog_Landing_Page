@@ -524,8 +524,11 @@ export function ClientLoginModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
+  const [mode, setMode] = useState<'register' | 'signin'>('register');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [mobile, setMobile] = useState('');
   const [website, setWebsite] = useState('');
   const [cms, setCms] = useState('WordPress');
@@ -540,10 +543,14 @@ export function ClientLoginModal({
     setError(null);
     setSubmitting(true);
     try {
+      const payload =
+        mode === 'signin'
+          ? { mode: 'signin', email, password }
+          : { mode: 'register', name, email, password, mobile, website, cms, plan };
       const res = await fetch('/api/client/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, mobile, website, cms, plan }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -636,7 +643,45 @@ export function ClientLoginModal({
           </button>
         </div>
 
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', backgroundColor: '#f1f5f9', padding: '4px', borderRadius: '10px', marginBottom: '14px' }}>
+          <button
+            type="button"
+            onClick={() => { setMode('register'); setError(null); }}
+            style={{
+              padding: '8px 12px',
+              borderRadius: '8px',
+              border: 'none',
+              fontSize: '13px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              backgroundColor: mode === 'register' ? '#ffffff' : 'transparent',
+              color: mode === 'register' ? '#2b44e7' : '#64748b',
+              boxShadow: mode === 'register' ? '0 2px 6px rgba(15, 23, 42, 0.08)' : 'none',
+            }}
+          >
+            Create Account
+          </button>
+          <button
+            type="button"
+            onClick={() => { setMode('signin'); setError(null); }}
+            style={{
+              padding: '8px 12px',
+              borderRadius: '8px',
+              border: 'none',
+              fontSize: '13px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              backgroundColor: mode === 'signin' ? '#ffffff' : 'transparent',
+              color: mode === 'signin' ? '#2b44e7' : '#64748b',
+              boxShadow: mode === 'signin' ? '0 2px 6px rgba(15, 23, 42, 0.08)' : 'none',
+            }}
+          >
+            Already Registered
+          </button>
+        </div>
+
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {mode === 'register' && (
           <div>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
               Full Name / Organization *
@@ -657,8 +702,9 @@ export function ClientLoginModal({
               }}
             />
           </div>
+          )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: mode === 'register' ? '1fr 1fr' : '1fr', gap: '10px' }}>
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
                 Work Email *
@@ -679,6 +725,7 @@ export function ClientLoginModal({
                 }}
               />
             </div>
+            {mode === 'register' && (
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
                 Mobile Number *
@@ -699,8 +746,53 @@ export function ClientLoginModal({
                 }}
               />
             </div>
+            )}
           </div>
 
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
+              Password *
+            </label>
+            <div style={{ position: 'relative' }}>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={mode === 'register' ? 'Create password (min 6 chars)' : 'Enter your password'}
+                style={{
+                  width: '100%',
+                  padding: '10px 58px 10px 12px',
+                  borderRadius: '10px',
+                  border: '1px solid #cbd5e1',
+                  fontSize: '14px',
+                  outline: 'none',
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  border: 'none',
+                  background: 'transparent',
+                  color: '#2b44e7',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
+          </div>
+
+          {mode === 'register' && (
+          <>
           <div>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
               Website / Store URL
@@ -767,6 +859,8 @@ export function ClientLoginModal({
               </select>
             </div>
           </div>
+          </>
+          )}
 
           {error && (
             <div

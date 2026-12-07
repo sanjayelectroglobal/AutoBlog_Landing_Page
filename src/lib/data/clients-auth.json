@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Verify Farms",
+    "email": "verify_1064749573@delightfarms.com",
+    "mobile": "+919876543210",
+    "website": "https://delightfarms.com",
+    "cms": "WordPress",
+    "plan": "Starter",
+    "password": "secret123",
+    "passwordHash": "68b2f29cfb1aa88674a2ef2dd5693e74:af82e8e7415e712d98487244564ecca5ee9f9931eb94ce02b96fa6827e4eda6c54bbec5cb1e5fc89ba072461c494389c1803f9f4138be41007f67f3dd87a92d5",
+    "paymentStatus": "unpaid",
+    "createdAt": "2026-12-07T10:10:30.765Z"
+  }
+]
